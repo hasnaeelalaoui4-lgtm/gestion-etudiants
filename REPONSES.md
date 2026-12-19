@@ -23,6 +23,17 @@ Scénario: Un email ne peut appartenir qu'à un seul étudiant
   Alors l'inscription est refusée avec le motif "Cet email est déjà utilisé"
 ```
 
+## Partie 4.5
+
+**Exercice 1 : que montre la capture ? Coût de maintenance ?**
+En renommant `id="ajouter"`, Selenium ne trouve plus le bouton (`NoSuchElementException`). La capture jointe au rapport montre la page telle qu'elle était au moment de l'échec : formulaire rempli, aucun étudiant ajouté. Elle prouve que l'application fonctionne mais que le test ne sait plus où cliquer.
+Coût : les tests d'interface dépendent de la structure HTML. Chaque changement d'interface (id, classe, texte) peut casser des tests sans qu'il y ait de vrai bug. Ils sont lents et demandent plus d'entretien : on les réserve aux parcours essentiels et on centralise les localisateurs (PageObject).
+
+**Exercice 2 : PageObject**
+`HomePage.java` regroupe les localisateurs (`By.id(...)`) et les actions (`ouvrir()`, `ajouter(nom, email)`, `noms()`). `UiSteps` ne contient plus aucun `By.id` : chaque étape tient en une ligne qui se lit comme le scénario. Si un id change, on ne modifie qu'un seul endroit.
+
+**Exercice 3** : scénario « Un étudiant ajouté reste affiché après rechargement de la page » ajouté dans `interface_web.feature`.
+
 ## Partie 5
 
 **Pourquoi les tests d'interface sont-ils dans un job distinct, exécuté après les tests unitaires ?**
