@@ -1,4 +1,11 @@
-# Atelier 5 : réponses aux questions (Partie 2)
+# Atelier 5 : réponses aux questions
+
+## Partie 1.5
+
+**Pourquoi utiliser `db` comme nom d'hôte PostgreSQL dans Docker Compose, et non `localhost` ?**
+Dans un conteneur, `localhost` désigne le conteneur lui-même : le conteneur Java n'y trouverait pas PostgreSQL. Compose crée un réseau (`reseau_interne`) avec un DNS interne où chaque service est joignable par son nom : `db` résout vers le conteneur PostgreSQL, d'où `jdbc:postgresql://db:5432/universite`.
+
+## Partie 2
 
 **1. Différence entre une image Docker et un conteneur ?**
 L'image est un modèle figé en lecture seule (couches : système, JRE, JAR, commande de démarrage). Le conteneur est une instance en cours d'exécution de cette image, avec sa propre couche inscriptible, son réseau et son cycle de vie. Une même image peut lancer plusieurs conteneurs.

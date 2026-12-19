@@ -6,14 +6,12 @@ import io.cucumber.java.Scenario;
 import io.cucumber.java.fr.Alors;
 import io.cucumber.java.fr.Quand;
 import io.cucumber.java.fr.Soit;
-import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.support.ui.WebDriverWait;
 import org.springframework.beans.factory.annotation.Value;
 
 public class UiSteps {
@@ -22,6 +20,7 @@ public class UiSteps {
     private int port;
 
     private WebDriver driver;
+    private HomePage accueil;
 
     @Before("@ui or @smoke")
     public void ouvrirLeNavigateur() {
@@ -31,6 +30,7 @@ public class UiSteps {
         }
         options.addArguments("--no-sandbox", "--disable-dev-shm-usage", "--window-size=1280,900");
         driver = new ChromeDriver(options);
+        accueil = new HomePage(driver, baseUrl());
     }
 
     @After("@ui or @smoke")
@@ -47,35 +47,35 @@ public class UiSteps {
 
     @Soit("je suis sur la page d'accueil")
     public void jeSuisSurLaPageDAccueil() {
-        driver.get(baseUrl());
+        accueil.ouvrir();
     }
 
     @Quand("j'ajoute depuis l'interface l'étudiant {string} avec l'email {string}")
     public void jAjouteDepuisLInterface(String nom, String email) {
-        saisir("nom", nom);
-        saisir("email", email);
-        driver.findElement(By.id("ajouter")).click();
+        accueil.ajouter(nom, email);
+    }
+
+    // Exercice 4.5.3
+    @Quand("je recharge la page")
+    public void jeRechargeLaPage() {
+        accueil.recharger();
     }
 
     @Alors("l'étudiant {string} apparaît dans la liste affichée")
     public void lEtudiantApparait(String nom) {
-        attendre().until(d -> d.findElements(By.cssSelector("#liste .etudiant"))
-                .stream().anyMatch(li -> li.getText().contains(nom)));
+        accueil.attendreEtudiant(nom);
     }
 
     @Alors("le message affiché est {string}")
     public void leMessageAfficheEst(String message) {
-        attendre().until(d -> message.equals(d.findElement(By.id("message")).getText()));
+        accueil.attendreMessage(message);
     }
 
+    // Gardé pour l'Atelier 7 (étapes @smoke qui saisissent directement les champs)
     private void saisir(String identifiant, String valeur) {
         if (!valeur.isEmpty()) {
             driver.findElement(By.id(identifiant)).sendKeys(valeur);
         }
-    }
-
-    private WebDriverWait attendre() {
-        return new WebDriverWait(driver, Duration.ofSeconds(5));
     }
 
     private String baseUrl() {
