@@ -3,6 +3,7 @@ package com.universite.gestion.cucumber;
 import java.time.Duration;
 import java.util.List;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -61,7 +62,10 @@ public class HomePage {
         }
     }
 
+    // La liste est redessinée après chaque ajout : on ignore les éléments devenus obsolètes
     private WebDriverWait attendre() {
-        return new WebDriverWait(driver, Duration.ofSeconds(5));
+        WebDriverWait attente = new WebDriverWait(driver, Duration.ofSeconds(5));
+        attente.ignoring(StaleElementReferenceException.class);
+        return attente;
     }
 }
