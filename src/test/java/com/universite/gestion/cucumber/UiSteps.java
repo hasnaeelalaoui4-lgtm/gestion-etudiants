@@ -71,7 +71,23 @@ public class UiSteps {
         accueil.attendreMessage(message);
     }
 
-    // Gardé pour l'Atelier 7 (étapes @smoke qui saisissent directement les champs)
+    // Atelier 7 : étapes du smoke test (@smoke)
+    private String nomAjoute;
+
+    @Quand("j'ajoute depuis l'interface un étudiant avec un email unique")
+    public void jAjouteUnEtudiantUnique() {
+        String suffixe = String.valueOf(System.currentTimeMillis());
+        nomAjoute = "Smoke " + suffixe;
+        saisir("nom", nomAjoute);
+        saisir("email", "smoke" + suffixe + "@univ.ma");
+        driver.findElement(By.id("ajouter")).click();
+    }
+
+    @Alors("l'étudiant ajouté apparaît dans la liste affichée")
+    public void lEtudiantAjouteApparait() {
+        lEtudiantApparait(nomAjoute);
+    }
+
     private void saisir(String identifiant, String valeur) {
         if (!valeur.isEmpty()) {
             driver.findElement(By.id(identifiant)).sendKeys(valeur);
